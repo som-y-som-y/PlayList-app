@@ -3,3 +3,16 @@ dist/
 .env
 *.local
 .DS_Store
+
+# Claude Code
+AGENTS.md
+CLAUDE.md
+.claude/
+
+# Backend
+backend/.env
+backend/dist/
+
+# Frontend
+frontend/.env
+frontend/dist/

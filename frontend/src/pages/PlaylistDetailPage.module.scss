@@ -1,0 +1,171 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  @include page-container;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.87rem;
+  color: $text-secondary;
+  margin-bottom: 32px;
+  transition: $transition;
+
+  &:hover {
+    color: $text-primary;
+    gap: 8px;
+  }
+}
+
+.header {
+  margin-bottom: 36px;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 10px;
+  background: $gradient-primary;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.meta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: $text-secondary;
+}
+
+.metaBadge {
+  @include badge;
+  background: rgba(99, 102, 241, 0.1);
+  color: $primary-light;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.message {
+  text-align: center;
+  padding: 80px 24px;
+  color: $text-secondary;
+}
+
+.trackList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trackItem {
+  @include card;
+  overflow: hidden;
+  transition: $transition;
+  animation: fadeInUp 0.4s ease both;
+
+  @for $i from 1 through 5 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.07}s;
+    }
+  }
+
+  &:hover {
+    border-color: $border-hover;
+    box-shadow: $shadow-card, $shadow-glow;
+  }
+}
+
+.trackRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+}
+
+.trackNum {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: $text-muted;
+  min-width: 28px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.trackInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.trackTitle {
+  font-weight: 600;
+  font-size: 0.97rem;
+  color: $text-primary;
+  margin-bottom: 3px;
+}
+
+.trackArtist {
+  font-size: 0.82rem;
+  color: $text-secondary;
+}
+
+.playBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(99, 102, 241, 0.12);
+  color: $primary-light;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: $radius-sm;
+  padding: 8px 16px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  white-space: nowrap;
+  font-family: $font-sans;
+
+  &:hover {
+    background: rgba(99, 102, 241, 0.22);
+    border-color: $primary;
+    color: #fff;
+  }
+
+  &.active {
+    background: $primary;
+    border-color: $primary;
+    color: #fff;
+  }
+}
+
+.playerWrapper {
+  position: relative;
+  padding-top: 56.25%;
+  background: #000;
+  border-top: 1px solid $border;
+}
+
+.player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
