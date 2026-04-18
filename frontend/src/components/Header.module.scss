@@ -1,0 +1,77 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.header {
+  @include flex-between;
+  padding: 0 32px;
+  height: 64px;
+  background: rgba(15, 17, 23, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid $border;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: $text-primary;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &::before {
+    content: '♪';
+    font-size: 1.1rem;
+    background: $gradient-primary;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navLink {
+  color: $text-secondary;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: $radius-md;
+  transition: $transition;
+
+  &:hover {
+    color: $text-primary;
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.btnOutline {
+  color: $text-secondary;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: $radius-md;
+  background: transparent;
+  border: 1px solid $border;
+  cursor: pointer;
+  transition: $transition;
+  font-family: $font-sans;
+
+  &:hover {
+    color: $text-primary;
+    border-color: $border-hover;
+    background: rgba(99, 102, 241, 0.08);
+  }
+}
+
+.btnPrimary {
+  @include btn-primary;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+}

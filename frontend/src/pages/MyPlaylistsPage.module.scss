@@ -1,0 +1,161 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  @include page-container;
+}
+
+.header {
+  margin-bottom: 36px;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: $text-secondary;
+}
+
+.message {
+  text-align: center;
+  padding: 80px 24px;
+  color: $text-secondary;
+}
+
+.empty {
+  @include card;
+  text-align: center;
+  padding: 80px 40px;
+  animation: fadeInUp 0.4s ease both;
+
+  p {
+    color: $text-secondary;
+    margin-bottom: 24px;
+    font-size: 1rem;
+  }
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  opacity: 0.4;
+}
+
+.btnCreate {
+  @include btn-primary;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  padding: 14px 18px;
+  border-radius: $radius-md;
+  font-size: 0.9rem;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  @include card;
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  gap: 16px;
+  transition: $transition;
+  animation: fadeInUp 0.4s ease both;
+
+  @for $i from 1 through 10 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.05}s;
+    }
+  }
+
+  &:hover {
+    border-color: $border-hover;
+    transform: translateX(4px);
+    box-shadow: $shadow-card, -4px 0 20px rgba(99, 102, 241, 0.1);
+  }
+}
+
+.cardIndex {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: $text-muted;
+  min-width: 36px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardBody {
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.cardName {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: $text-primary;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardMeta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.cardDate {
+  font-size: 0.78rem;
+  color: $text-muted;
+}
+
+.cardBadge {
+  @include badge;
+  background: rgba(99, 102, 241, 0.1);
+  color: $primary-light;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  font-size: 0.72rem;
+}
+
+.btnDelete {
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: rgba(239, 68, 68, 0.7);
+  border-radius: $radius-sm;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  font-family: $font-sans;
+  white-space: nowrap;
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: $danger;
+    color: $danger;
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
