@@ -18,7 +18,7 @@ export default function Header({ session }: Props) {
   return (
     <header className={styles.header}>
       <Link to="/" className={styles.logo}>
-        旅行プレイリスト
+        PlayList
       </Link>
       <nav className={styles.nav}>
         {session ? (

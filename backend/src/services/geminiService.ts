@@ -28,16 +28,20 @@ export async function generatePlaylist(
 `;
 
   const response = await getAI().models.generateContent({
-    model: 'gemini-2.5-flash',
+    // model: 'gemini-2.5-flash',
+    model: 'gemini-2.5-flash-lite',
     contents: prompt,
   });
+
 
   const text = response.text ?? '';
   const jsonMatch = text.match(/\[[\s\S]*\]/);
   if (!jsonMatch) {
     throw new Error('Gemini response parse failed');
   }
-
+  
   const tracks = JSON.parse(jsonMatch[0]) as Track[];
+  // console.log('text', text);
+  // console.log('tracks', tracks);
   return tracks.slice(0, 5);
 }
