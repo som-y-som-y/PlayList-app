@@ -9,32 +9,43 @@ type Props = {
 };
 
 const API = import.meta.env.VITE_API_BASE_URL as string;
+const ITEMS_PER_PAGE = 5;
 
 export default function MyPlaylistsPage({ session }: Props) {
   const navigate = useNavigate();
   const [playlists, setPlaylists] = useState<Playlist[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.max(1, Math.ceil(playlists.length / ITEMS_PER_PAGE));
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const pagedPlaylists = playlists.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
   useEffect(() => {
     if (!session) { navigate('/login'); return; }
-    fetchPlaylists();
-  }, [session]);
+    const run = async () => {
+      try {
+        const res = await fetch(`${API}/api/playlists`, {
+          headers: { Authorization: `Bearer ${session.access_token}` },
+        });
+        if (!res.ok) throw new Error();
+        const { playlists } = (await res.json()) as { playlists: Playlist[] };
+        setPlaylists(playlists);
+      } catch {
+        setError('プレイリストの取得に失敗しました。');
+      } finally {
+        setLoading(false);
+      }
+    };
+    void run();
+  }, [session, navigate]);
 
-  const fetchPlaylists = async () => {
-    try {
-      const res = await fetch(`${API}/api/playlists`, {
-        headers: { Authorization: `Bearer ${session!.access_token}` },
-      });
-      if (!res.ok) throw new Error();
-      const { playlists } = (await res.json()) as { playlists: Playlist[] };
-      setPlaylists(playlists);
-    } catch {
-      setError('プレイリストの取得に失敗しました。');
-    } finally {
-      setLoading(false);
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
     }
-  };
+  }, [currentPage, totalPages]);
+
 
   const handleDelete = async (id: string) => {
     if (!confirm('このプレイリストを削除しますか？')) return;
@@ -44,7 +55,9 @@ export default function MyPlaylistsPage({ session }: Props) {
         headers: { Authorization: `Bearer ${session!.access_token}` },
       });
       if (!res.ok) throw new Error();
-      setPlaylists((prev) => prev.filter((p) => p.id !== id));
+      setPlaylists((prevPlaylists) =>
+        prevPlaylists.filter((playlist) => playlist.id !== id)
+      );
     } catch {
       setError('削除に失敗しました。');
     }
@@ -63,17 +76,18 @@ export default function MyPlaylistsPage({ session }: Props) {
 
       {playlists.length === 0 ? (
         <div className={styles.empty}>
-          <div className={styles.emptyIcon}>♪</div>
+          <div className={styles.emptyIcon}></div>
           <p>まだプレイリストが保存されていません</p>
           <Link to="/" className={styles.btnCreate}>
             最初のプレイリストを作成
           </Link>
         </div>
       ) : (
-        <ul className={styles.list}>
-          {playlists.map((playlist, i) => (
+        <>
+          <ul className={styles.list}>
+            {pagedPlaylists.map((playlist, i) => (
             <li key={playlist.id} className={styles.card}>
-              <span className={styles.cardIndex}>{String(i + 1).padStart(2, '0')}</span>
+              <span className={styles.cardIndex}>{String(startIndex + i + 1).padStart(2, '0')}</span>
               <Link to={`/playlists/${playlist.id}`} className={styles.cardBody}>
                 <p className={styles.cardName}>{playlist.name}</p>
                 <div className={styles.cardMeta}>
@@ -87,9 +101,34 @@ export default function MyPlaylistsPage({ session }: Props) {
                 削除
               </button>
             </li>
-          ))}
-        </ul>
+            ))}
+          </ul>
+          {playlists.length > ITEMS_PER_PAGE && (
+            <div className={styles.pagination}>
+              <button
+                type="button"
+                className={styles.pageButton}
+                onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                disabled={currentPage === 1}
+              >
+                前へ
+              </button>
+              <p className={styles.pageInfo}>
+                {currentPage} / {totalPages}
+              </p>
+              <button
+                type="button"
+                className={styles.pageButton}
+                onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+                disabled={currentPage === totalPages}
+              >
+                次へ
+              </button>
+            </div>
+          )}
+        </>
       )}
     </main>
   );
+
 }

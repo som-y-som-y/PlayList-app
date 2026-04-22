@@ -30,8 +30,6 @@ export default function PlaylistDetailPage() {
   const [error, setError] = useState('');
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
 
-  useEffect(() => { fetchPlaylist(); }, [id]);
-
   const fetchPlaylist = async () => {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) { navigate('/login'); return; }
@@ -41,14 +39,19 @@ export default function PlaylistDetailPage() {
       });
       if (!res.ok) throw new Error();
       const { playlist } = (await res.json()) as { playlist: PlaylistDetail };
-      setPlaylist({ ...playlist, tracks: [...playlist.tracks].sort((a, b) => a.order - b.order) });
+      // 元の tracks 配列をコピーしてorderで昇順ソート
+      const sortedTracks = [...playlist.tracks].sort((a, b) => a.order - b.order);
+      // 元の playlist をベースにして、tracks だけ sortedTracks に差し替えた新しいオブジェクトを作っている 
+      const normalizedPlaylist = { ...playlist, tracks: sortedTracks };
+      setPlaylist(normalizedPlaylist);
     } catch {
       setError('プレイリストの取得に失敗しました。');
     } finally {
       setLoading(false);
     }
   };
-
+  useEffect(() => { fetchPlaylist(); }, [id]);
+  
   const getVideoId = (url: string) => url.match(/[?&]v=([^&]+)/)?.[1] ?? null;
 
   if (loading) return <p className={styles.message}>読み込み中...</p>;

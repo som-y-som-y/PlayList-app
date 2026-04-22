@@ -52,22 +52,27 @@ router.post('/youtube/search', async (req, res) => {
   }
 });
 
+// プレイリストの保存
 router.post('/', authMiddleware, async (req: AuthRequest, res) => {
+  // フロントから送られた保存対象データを取り出す
   const { destination, mood, tracks } = req.body as {
     destination?: string;
     mood?: string;
     tracks?: { title: string; artist: string; youtube_url: string | null }[];
   };
 
+  // 必須項目が1つでも欠けている場合は保存せず 400 を返す
   if (!destination || !mood || !tracks) {
     res.status(400).json({ error: 'destination, mood, and tracks are required' });
     return;
   }
 
   try {
+    // 認証ユーザーに紐づけてプレイリストを保存し、作成IDを返す
     const id = await savePlaylist(req.userId!, destination, mood, tracks);
     res.status(201).json({ id });
   } catch {
+    // DB保存などで失敗した場合は 500 を返す
     res.status(500).json({ error: 'Failed to save playlist' });
   }
 });
@@ -91,6 +96,7 @@ router.get('/:id', authMiddleware, async (req: AuthRequest, res) => {
   }
 });
 
+// プレイリストの削除
 router.delete('/:id', authMiddleware, async (req: AuthRequest, res) => {
   const id = req.params['id'] as string;
   try {
