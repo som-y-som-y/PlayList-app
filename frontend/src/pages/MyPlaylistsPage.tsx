@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
 import type { Playlist } from '../types';
-import styles from './MyPlaylistsPage.module.scss';
+import styles from '../styles/pages/MyPlaylistsPage.module.scss';
 
 type Props = {
   session: Session | null;
