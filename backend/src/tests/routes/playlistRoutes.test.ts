@@ -1,19 +1,19 @@
-import request from 'supertest';
-import app from '../../src/index';
-import { generatePlaylist } from '../../src/services/geminiService';
-import { searchYouTubeUrl } from '../../src/services/youtubeService';
-import { savePlaylist, getPlaylists, getPlaylistById, deletePlaylist } from '../../src/services/playlistService';
+﻿import request from 'supertest';
+import app from '../../index';
+import { generatePlaylist } from '../../services/geminiService';
+import { searchYouTubeUrl } from '../../services/youtubeService';
+import { savePlaylist, getPlaylists, getPlaylistById, deletePlaylist } from '../../services/playlistService';
 
-jest.mock('../../src/middleware/auth', () => ({
+jest.mock('../../middleware/auth', () => ({
   authMiddleware: (req: any, _res: any, next: any) => {
     req.userId = 'test-user-id';
     next();
   },
 }));
 
-jest.mock('../../src/services/geminiService');
-jest.mock('../../src/services/youtubeService');
-jest.mock('../../src/services/playlistService');
+jest.mock('../../services/geminiService');
+jest.mock('../../services/youtubeService');
+jest.mock('../../services/playlistService');
 
 const mockGeneratePlaylist = jest.mocked(generatePlaylist);
 const mockSearchYouTube = jest.mocked(searchYouTubeUrl);

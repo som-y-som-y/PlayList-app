@@ -1,4 +1,4 @@
-import { searchYouTubeUrl } from '../../src/services/youtubeService';
+﻿import { searchYouTubeUrl } from '../../services/youtubeService';
 
 beforeEach(() => {
   jest.clearAllMocks();

@@ -1,4 +1,4 @@
-import { generatePlaylist } from '../../src/services/geminiService';
+﻿import { generatePlaylist } from '../../services/geminiService';
 
 const mockGenerateContent = jest.fn();
 jest.mock('@google/genai', () => ({

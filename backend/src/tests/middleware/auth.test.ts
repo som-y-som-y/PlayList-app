@@ -1,7 +1,7 @@
-import express from 'express';
+﻿import express from 'express';
 import request from 'supertest';
-import { authMiddleware } from '../../src/middleware/auth';
-import type { AuthRequest } from '../../src/middleware/auth';
+import { authMiddleware } from '../../middleware/auth';
+import type { AuthRequest } from '../../middleware/auth';
 
 const mockGetUser = jest.fn();
 jest.mock('@supabase/supabase-js', () => ({
