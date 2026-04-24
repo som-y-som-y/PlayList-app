@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
-import styles from './PlaylistDetailPage.module.scss';
+import styles from '../styles/pages/PlaylistDetailPage.module.scss';
 
 type TrackRow = {
   id: string;

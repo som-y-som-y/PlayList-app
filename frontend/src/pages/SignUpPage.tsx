@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
-import styles from './Auth.module.scss';
+import styles from '../styles/pages/Auth.module.scss';
 
 export default function SignUpPage() {
   const navigate = useNavigate();

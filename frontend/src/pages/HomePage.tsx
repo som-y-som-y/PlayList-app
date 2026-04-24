@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
 import type { Track } from '../types';
-import styles from './HomePage.module.scss';
+import styles from '../styles/pages/HomePage.module.scss';
 
 type Props = {
   session: Session | null;
@@ -79,7 +79,6 @@ export default function HomePage({ session }: Props) {
   };
 
   const handleSave = async () => {
-    console.log('★★handleSave');
     if (!session) {
       // 未ログインなら保存前にログイン画面へ
       navigate('/login');
@@ -105,7 +104,6 @@ export default function HomePage({ session }: Props) {
         }),
       });
 
-      console.log('res', res);
       if (!res.ok) throw new Error();
       navigate('/my-playlists');
     } catch {

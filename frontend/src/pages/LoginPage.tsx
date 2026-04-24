@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
-import styles from './Auth.module.scss';
+import styles from '../styles/pages/Auth.module.scss';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -26,8 +26,8 @@ export default function LoginPage() {
   return (
     <div className={styles.page}>
       <div className={styles.card}>
-        <div className={styles.icon}>♪</div>
-        <h1 className={styles.title}>おかえりなさい</h1>
+        <div className={styles.icon}>✈</div>
+        <h1 className={styles.title}>Login</h1>
         <p className={styles.subtitle}>アカウントにログインして旅の音楽を楽しもう</p>
 
         <form onSubmit={handleLogin} className={styles.form}>
