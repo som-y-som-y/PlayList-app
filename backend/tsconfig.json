@@ -1,3 +1,4 @@
+// TypeScript のコンパイル設定ファイル
 {
   "compilerOptions": {
     "target": "ES2020",

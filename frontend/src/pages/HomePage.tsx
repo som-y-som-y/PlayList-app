@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
 import type { Track } from '../types';
-import styles from './HomePage.module.scss';
+import styles from '../styles/pages/HomePage.module.scss';
 
 type Props = {
   session: Session | null;
@@ -14,7 +14,6 @@ type TrackWithYT = Track & { youtubeUrl: string | null };
 const API = import.meta.env.VITE_API_BASE_URL as string;
 
 export default function HomePage({ session }: Props) {
-  console.log('session', session);
   const navigate = useNavigate();
   // 入力フォームで指定する旅行先（例: 沖縄）
   const [destination, setDestination] = useState('');
@@ -104,6 +103,7 @@ export default function HomePage({ session }: Props) {
           })),
         }),
       });
+
       if (!res.ok) throw new Error();
       navigate('/my-playlists');
     } catch {
@@ -116,7 +116,6 @@ export default function HomePage({ session }: Props) {
   // YouTube URL から videoId を取り出して埋め込み再生に使う
   const getVideoId = (url: string) => url.match(/[?&]v=([^&]+)/)?.[1] ?? null;
 
-  console.log('tracks', tracks);
   return (
     <main className={styles.page}>
       <div className={styles.hero}>
@@ -157,7 +156,7 @@ export default function HomePage({ session }: Props) {
           </div>
           <div className={styles.formFooter}>
             <button type="submit" disabled={loading} className={styles.btnGenerate}>
-              {loading ? <span className={styles.spinner} /> : '♪'}
+              {loading ? <span className={styles.spinner} /> : ''}
               {loading ? '生成中...' : 'プレイリストを生成'}
             </button>
           </div>
@@ -216,7 +215,7 @@ export default function HomePage({ session }: Props) {
 
           <div className={styles.saveRow}>
             <button onClick={handleSave} disabled={saving} className={styles.btnSave}>
-              {saving ? '保存中...' : '✦ プレイリストを保存'}
+              {saving ? '保存中...' : 'プレイリストを保存'}
             </button>
           </div>
         </div>

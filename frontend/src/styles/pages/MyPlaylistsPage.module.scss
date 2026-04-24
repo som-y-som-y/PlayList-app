@@ -1,5 +1,5 @@
-@use '../styles/variables' as *;
-@use '../styles/mixins' as *;
+@use '../variables' as *;
+@use '../mixins' as *;
 
 .page {
   @include page-container;
@@ -153,6 +153,46 @@
     border-color: $danger;
     color: $danger;
   }
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pageButton {
+  background: transparent;
+  border: 1px solid $border;
+  color: $text-secondary;
+  border-radius: $radius-sm;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  font-family: $font-sans;
+
+  &:hover:not(:disabled) {
+    border-color: $border-hover;
+    color: $text-primary;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.pageInfo {
+  min-width: 72px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: $text-muted;
+  font-variant-numeric: tabular-nums;
 }
 
 @keyframes fadeInUp {

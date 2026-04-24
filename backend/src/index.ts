@@ -15,6 +15,7 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
+// playlistRoutes で定義したルーティングを、/api/playlists 配下にまとめて登録する
 app.use('/api/playlists', playlistRoutes);
 
 app.listen(PORT, () => {
