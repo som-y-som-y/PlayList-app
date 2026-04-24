@@ -127,7 +127,7 @@
 
 | 対象 | モック方法 |
 |---|---|
-| fetch API | `global.fetch = vi.fn()` で各テスト内に制御 |
+| fetch API | `globalThis.fetch = vi.fn()` で各テスト内に制御 |
 | Supabase | `vi.mock('../../lib/supabase', ...)` でモジュール全体をモック |
 | useNavigate | `vi.mock('react-router-dom', ...)` で部分モック |
 | window.confirm | `vi.spyOn(window, 'confirm')` |
