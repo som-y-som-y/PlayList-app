@@ -1,9 +1,9 @@
-import { render, screen, waitFor } from '@testing-library/react';
+﻿import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { Mock } from 'vitest';
-import PlaylistDetailPage from '../../src/pages/PlaylistDetailPage';
+import PlaylistDetailPage from '../../pages/PlaylistDetailPage';
 
 const mockNavigate = vi.hoisted(() => vi.fn());
 vi.mock('react-router-dom', async () => {
@@ -12,7 +12,7 @@ vi.mock('react-router-dom', async () => {
 });
 
 const mockGetSession = vi.hoisted(() => vi.fn());
-vi.mock('../../src/lib/supabase', () => ({
+vi.mock('../../lib/supabase', () => ({
   supabase: {
     auth: {
       getSession: mockGetSession,

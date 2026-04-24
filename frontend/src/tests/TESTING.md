@@ -1,4 +1,4 @@
-# フロントエンド テスト仕様書
+﻿# フロントエンド テスト仕様書
 
 ## テスト環境
 
@@ -128,6 +128,6 @@
 | 対象 | モック方法 |
 |---|---|
 | fetch API | `global.fetch = vi.fn()` で各テスト内に制御 |
-| Supabase | `vi.mock('../../src/lib/supabase', ...)` でモジュール全体をモック |
+| Supabase | `vi.mock('../../lib/supabase', ...)` でモジュール全体をモック |
 | useNavigate | `vi.mock('react-router-dom', ...)` で部分モック |
 | window.confirm | `vi.spyOn(window, 'confirm')` |

@@ -1,8 +1,8 @@
-import { render, screen, waitFor } from '@testing-library/react';
+﻿import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import Header from '../../src/components/Header';
+import Header from '../../components/Header';
 
 const mockNavigate = vi.hoisted(() => vi.fn());
 vi.mock('react-router-dom', async () => {
@@ -11,7 +11,7 @@ vi.mock('react-router-dom', async () => {
 });
 
 const mockSignOut = vi.hoisted(() => vi.fn());
-vi.mock('../../src/lib/supabase', () => ({
+vi.mock('../../lib/supabase', () => ({
   supabase: {
     auth: {
       signOut: mockSignOut,
