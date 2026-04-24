@@ -32,7 +32,7 @@ function renderPage(session: Session | null = null) {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  global.fetch = vi.fn();
+  globalThis.fetch = vi.fn();
 });
 
 describe('HomePage', () => {
@@ -48,7 +48,7 @@ describe('HomePage', () => {
   describe('プレイリスト生成', () => {
     it('HP-02: 生成成功でトラックリストが表示される', async () => {
       const user = userEvent.setup();
-      (global.fetch as Mock)
+      (globalThis.fetch as Mock)
         .mockResolvedValueOnce({ ok: true, json: async () => ({ tracks: RAW_TRACKS }) })
         .mockResolvedValueOnce({ ok: true, json: async () => ({ youtubeUrl: 'https://www.youtube.com/watch?v=abc123' }) })
         .mockResolvedValueOnce({ ok: false });
@@ -66,7 +66,7 @@ describe('HomePage', () => {
 
     it('HP-03: 生成中はボタンが無効化され「生成中...」と表示される', async () => {
       const user = userEvent.setup();
-      (global.fetch as Mock).mockReturnValueOnce(new Promise(() => {}));
+      (globalThis.fetch as Mock).mockReturnValueOnce(new Promise(() => {}));
 
       renderPage();
       await user.type(screen.getByPlaceholderText('例：沖縄、パリ、京都'), '沖縄');
@@ -80,7 +80,7 @@ describe('HomePage', () => {
 
     it('HP-04: 生成 API エラー時にエラーメッセージが表示される', async () => {
       const user = userEvent.setup();
-      (global.fetch as Mock).mockResolvedValueOnce({ ok: false });
+      (globalThis.fetch as Mock).mockResolvedValueOnce({ ok: false });
 
       renderPage();
       await user.type(screen.getByPlaceholderText('例：沖縄、パリ、京都'), '沖縄');
@@ -94,7 +94,7 @@ describe('HomePage', () => {
 
     it('HP-05: YouTube URL がないトラックは再生ボタンが表示されない', async () => {
       const user = userEvent.setup();
-      (global.fetch as Mock)
+      (globalThis.fetch as Mock)
         .mockResolvedValueOnce({ ok: true, json: async () => ({ tracks: [RAW_TRACKS[0]] }) })
         .mockResolvedValueOnce({ ok: false });
 
@@ -111,7 +111,7 @@ describe('HomePage', () => {
   describe('YouTube 再生', () => {
     async function renderWithTracks() {
       const user = userEvent.setup();
-      (global.fetch as Mock)
+      (globalThis.fetch as Mock)
         .mockResolvedValueOnce({ ok: true, json: async () => ({ tracks: RAW_TRACKS }) })
         .mockResolvedValueOnce({ ok: true, json: async () => ({ youtubeUrl: 'https://www.youtube.com/watch?v=abc123' }) })
         .mockResolvedValueOnce({ ok: true, json: async () => ({ youtubeUrl: 'https://www.youtube.com/watch?v=xyz789' }) });
@@ -152,7 +152,7 @@ describe('HomePage', () => {
   describe('保存フロー', () => {
     async function renderWithTracksAndSession(session: Session | null) {
       const user = userEvent.setup();
-      (global.fetch as Mock)
+      (globalThis.fetch as Mock)
         .mockResolvedValueOnce({ ok: true, json: async () => ({ tracks: RAW_TRACKS }) })
         .mockResolvedValueOnce({ ok: false })
         .mockResolvedValueOnce({ ok: false });
@@ -173,14 +173,14 @@ describe('HomePage', () => {
 
     it('HP-10: 保存成功で /my-playlists へ遷移する', async () => {
       const user = await renderWithTracksAndSession(mockSession);
-      (global.fetch as Mock).mockResolvedValueOnce({ ok: true, json: async () => ({}) });
+      (globalThis.fetch as Mock).mockResolvedValueOnce({ ok: true, json: async () => ({}) });
       await user.click(screen.getByRole('button', { name: 'プレイリストを保存' }));
       await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/my-playlists'));
     });
 
     it('HP-11: 保存 API エラー時にエラーメッセージが表示される', async () => {
       const user = await renderWithTracksAndSession(mockSession);
-      (global.fetch as Mock).mockResolvedValueOnce({ ok: false });
+      (globalThis.fetch as Mock).mockResolvedValueOnce({ ok: false });
       await user.click(screen.getByRole('button', { name: 'プレイリストを保存' }));
       await waitFor(() => expect(screen.getByText('保存に失敗しました。')).toBeInTheDocument());
     });
