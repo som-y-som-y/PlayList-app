@@ -16,3 +16,4 @@ backend/dist/
 # Frontend
 frontend/.env
 frontend/dist/
+.vscode/
