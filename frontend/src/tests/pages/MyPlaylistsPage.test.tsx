@@ -38,7 +38,7 @@ function renderPage(session: Session | null) {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  global.fetch = vi.fn();
+  globalThis.fetch = vi.fn();
 });
 
 afterEach(() => {
@@ -53,7 +53,7 @@ describe('MyPlaylistsPage', () => {
 
   it('MP-02: 取得したプレイリストが一覧表示される', async () => {
     const playlists = makePlaylists(2);
-    (global.fetch as Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({ playlists }),
     });
@@ -64,7 +64,7 @@ describe('MyPlaylistsPage', () => {
   });
 
   it('MP-03: プレイリスト件数が正しく表示される', async () => {
-    (global.fetch as Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({ playlists: makePlaylists(3) }),
     });
@@ -76,7 +76,7 @@ describe('MyPlaylistsPage', () => {
   });
 
   it('MP-04: 0 件時に「最初のプレイリストを作成」リンクが表示される', async () => {
-    (global.fetch as Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({ playlists: [] }),
     });
@@ -90,7 +90,7 @@ describe('MyPlaylistsPage', () => {
   it('MP-05: 削除確認 OK → 削除 API が呼ばれ一覧から消える', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     const playlists = makePlaylists(2);
-    (global.fetch as Mock)
+    (globalThis.fetch as Mock)
       .mockResolvedValueOnce({ ok: true, json: async () => ({ playlists }) })
       .mockResolvedValueOnce({ ok: true });
 
@@ -107,7 +107,7 @@ describe('MyPlaylistsPage', () => {
   it('MP-06: 削除確認キャンセル → 削除されない', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(false);
     const playlists = makePlaylists(2);
-    (global.fetch as Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({ playlists }),
     });
@@ -119,13 +119,13 @@ describe('MyPlaylistsPage', () => {
     await user.click(screen.getAllByRole('button', { name: '削除' })[0]);
 
     expect(screen.getByText('Playlist 1')).toBeInTheDocument();
-    const fetchCalls = (global.fetch as Mock).mock.calls;
+    const fetchCalls = (globalThis.fetch as Mock).mock.calls;
     expect(fetchCalls.every((args) => args[1]?.method !== 'DELETE')).toBe(true);
   });
 
   describe('ページネーション', () => {
     it('MP-07/MP-08: 6 件以上でページ 1 は「前へ」disabled・「次へ」enabled、次ページは逆転する', async () => {
-      (global.fetch as Mock).mockResolvedValue({
+      (globalThis.fetch as Mock).mockResolvedValue({
         ok: true,
         json: async () => ({ playlists: makePlaylists(6) }),
       });
@@ -146,7 +146,7 @@ describe('MyPlaylistsPage', () => {
   });
 
   it('MP-09: フェッチ失敗時にエラーメッセージが表示される', async () => {
-    (global.fetch as Mock).mockResolvedValue({ ok: false });
+    (globalThis.fetch as Mock).mockResolvedValue({ ok: false });
 
     renderPage(mockSession);
     await waitFor(() =>

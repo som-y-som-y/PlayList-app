@@ -49,7 +49,7 @@ function renderPage() {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  global.fetch = vi.fn();
+  globalThis.fetch = vi.fn();
 });
 
 describe('PlaylistDetailPage', () => {
@@ -61,7 +61,7 @@ describe('PlaylistDetailPage', () => {
 
   it('PD-02: プレイリスト詳細（名前・旅行先・気分）が表示される', async () => {
     mockGetSession.mockResolvedValue({ data: { session: mockSession } });
-    (global.fetch as Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({ playlist: mockPlaylist }),
     });
@@ -74,7 +74,7 @@ describe('PlaylistDetailPage', () => {
 
   it('PD-03: トラックが order 昇順にソートされて表示される', async () => {
     mockGetSession.mockResolvedValue({ data: { session: mockSession } });
-    (global.fetch as Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({ playlist: mockPlaylist }),
     });
@@ -89,7 +89,7 @@ describe('PlaylistDetailPage', () => {
 
   it('PD-04: 再生ボタン押下で対象トラックの iframe が表示される', async () => {
     mockGetSession.mockResolvedValue({ data: { session: mockSession } });
-    (global.fetch as Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({ playlist: mockPlaylist }),
     });
@@ -107,7 +107,7 @@ describe('PlaylistDetailPage', () => {
       ...mockPlaylist,
       tracks: [{ id: 't1', title: 'Song B', artist: 'Artist B', youtube_url: null, order: 1 }],
     };
-    (global.fetch as Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({ playlist: noUrlPlaylist }),
     });
@@ -119,7 +119,7 @@ describe('PlaylistDetailPage', () => {
 
   it('PD-06: 「← マイプレイリストへ」リンクの href が /my-playlists である', async () => {
     mockGetSession.mockResolvedValue({ data: { session: mockSession } });
-    (global.fetch as Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({ playlist: mockPlaylist }),
     });
@@ -131,7 +131,7 @@ describe('PlaylistDetailPage', () => {
 
   it('PD-07: フェッチ失敗時にエラーメッセージが表示される', async () => {
     mockGetSession.mockResolvedValue({ data: { session: mockSession } });
-    (global.fetch as Mock).mockResolvedValue({ ok: false });
+    (globalThis.fetch as Mock).mockResolvedValue({ ok: false });
 
     renderPage();
     await waitFor(() =>
